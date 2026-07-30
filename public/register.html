@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — YashStore</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/index.html" class="logo"><span class="underline-mark">Yash</span>Store</a>
+    <div style="flex:1;"></div>
+    <div class="nav-actions">
+      <span id="authSlot"><a href="/login.html" class="account-link">Log in</a></span>
+      <a href="/cart.html" class="cart-pill">🧺 Cart <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="form-card">
+    <h2>Create your account</h2>
+    <p class="form-sub">Join YashStore to track orders and check out faster.</p>
+    <div class="alert alert-error" id="formError"></div>
+    <form id="registerForm">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" minlength="6" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Create account</button>
+    </form>
+    <p class="form-footer-note">Already have an account? <a href="/login.html">Log in</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo">YashStore</div>
+      <p class="footer-note">A simple e-commerce demo store </p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 YashStore. All rights reserved.</div>
+</footer>
+
+<script src="/js/common.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorBox = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+  errorBox.classList.remove('show');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Creating account…';
+
+  try {
+    await api('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+      }),
+    });
+    const params = new URLSearchParams(window.location.search);
+    window.location.href = params.get('next') || '/index.html';
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.classList.add('show');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Create account';
+  }
+});
+</script>
+</body>
+</html>

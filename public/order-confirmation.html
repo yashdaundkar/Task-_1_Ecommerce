@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — YashStore</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/index.html" class="logo"><span class="underline-mark">Yash</span>Store</a>
+    <div style="flex:1;"></div>
+    <div class="nav-actions">
+      <span id="authSlot"><a href="/login.html" class="account-link">Log in</a></span>
+      <a href="/cart.html" class="cart-pill">🧺 Cart <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="confirm-box" id="confirmBox">
+    <p>Loading order…</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo">YashStore</div>
+      <p class="footer-note">A simple e-commerce demo store </p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 YashStore. All rights reserved.</div>
+</footer>
+
+<script src="/js/common.js"></script>
+<script>
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const box = document.getElementById('confirmBox');
+  try {
+    const order = await api(`/api/orders/${id}`);
+    box.innerHTML = `
+      <div class="confirm-badge">✓</div>
+      <h2>Order placed!</h2>
+      <p style="color:var(--ink-soft); margin-bottom:22px;">
+        Thanks, ${order.shipping.fullName.split(' ')[0]}. Your order <strong>#${order.id}</strong> is being processed
+        and will ship to ${order.shipping.city}.
+      </p>
+      <p class="price" style="font-size:1.4rem; color:var(--brick); margin-bottom:26px;">Total paid: ₹${formatMoney(order.total)}</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="/orders.html" class="btn btn-primary">View my orders</a>
+        <a href="/index.html" class="btn btn-outline">Continue shopping</a>
+      </div>
+    `;
+  } catch (e) {
+    box.innerHTML = `<h2>Order not found</h2><a href="/index.html" class="btn btn-outline">Back to shop</a>`;
+  }
+}
+init();
+</script>
+</body>
+</html>

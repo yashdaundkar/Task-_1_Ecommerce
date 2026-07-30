@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YashStore — Everyday goods, well made</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="announce">Free shipping on orders over ₹1,999 · Made-to-last goods for everyday life</div>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/index.html" class="logo"><span class="underline-mark">Yash</span>Store</a>
+    <form class="nav-search" id="navSearchForm">
+      <input type="text" id="navSearchInput" placeholder="Search the shelves...">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="nav-links">
+      <a href="/index.html">Shop</a>
+      <a href="/orders.html">Orders</a>
+    </nav>
+    <div class="nav-actions">
+      <span id="authSlot"><a href="/login.html" class="account-link">Log in</a></span>
+      <a href="/cart.html" class="cart-pill">🧺 Cart <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">The General Store, Reopened</div>
+      <h1>Good goods for<br><em>ordinary</em> days.</h1>
+      <p>A small, honest catalogue of things worth keeping — picked for how they wear in, not just how they photograph.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="btn btn-primary">Browse the shelves ↓</a>
+        <a href="/register.html" class="btn btn-ghost">Create an account</a>
+      </div>
+    </div>
+    <div class="hero-tag">
+      <div class="tag-label">Staff pick</div>
+      <div class="tag-price">₹2,499</div>
+      <div class="tag-note">Classic Wireless Headphones — 30h battery</div>
+    </div>
+  </div>
+</section>
+
+<main class="container section" id="shop">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Aisle by aisle</span>
+      <h2>All products</h2>
+    </div>
+  </div>
+
+  <div class="chip-row" id="categoryChips">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <!-- filled by JS -->
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo">YashStore</div>
+      <p class="footer-note">A simple e-commerce demo store </p>
+    </div>
+    <div>
+      <p class="footer-note"><br>Cart, checkout, accounts &amp; order history all included.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 YashStore. All rights reserved.</div>
+</footer>
+
+<script src="/js/common.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>

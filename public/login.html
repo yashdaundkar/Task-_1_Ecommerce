@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — YashStore</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="/index.html" class="logo"><span class="underline-mark">Yash</span>Store</a>
+    <div style="flex:1;"></div>
+    <div class="nav-actions">
+      <span id="authSlot"><a href="/login.html" class="account-link">Log in</a></span>
+      <a href="/cart.html" class="cart-pill">🧺 Cart <span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="form-card">
+    <h2>Welcome back</h2>
+    <p class="form-sub">Log in to view your orders and check out.</p>
+    <div class="alert alert-error" id="formError"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Log in</button>
+    </form>
+    <p class="form-footer-note">New to Shelfwood? <a href="/register.html">Create an account</a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo">YashStore</div>
+      <p class="footer-note">A simple e-commerce demo store </p>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 YashStore. All rights reserved.</div>
+</footer>
+
+<script src="/js/common.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errorBox = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+  errorBox.classList.remove('show');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Logging in…';
+
+  try {
+    await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+      }),
+    });
+    const params = new URLSearchParams(window.location.search);
+    window.location.href = params.get('next') || '/index.html';
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.classList.add('show');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Log in';
+  }
+});
+</script>
+</body>
+</html>
